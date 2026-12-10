@@ -18,6 +18,9 @@ function ago(iso: string) {
   return "just now";
 }
 
+const AVATARS = ["bg-peach", "bg-sky", "bg-lime"];
+const avatar = (name: string) => AVATARS[name.charCodeAt(0) % AVATARS.length];
+
 export default function ChatsPage() {
   const router = useRouter();
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -61,34 +64,45 @@ export default function ChatsPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-md px-4 py-6">
-        <h1 className="font-serif text-3xl text-ink">Chats</h1>
+      <main className="mx-auto max-w-2xl px-4 pb-16 pt-6">
+        <header className="grain relative overflow-hidden rounded-[2.5rem] bg-forest px-6 py-10 text-white md:px-10 md:py-14">
+          <h1 className="display text-5xl md:text-6xl">Chats</h1>
+          <p className="mt-3 max-w-md text-white/80">Your conversations with buddies, newest first.</p>
+        </header>
 
         {error ? (
-          <p role="alert" className="mt-6 rounded-3xl bg-card p-4 text-sm">{error}</p>
+          <p role="alert" className="mt-6 rounded-2xl border border-line bg-white p-4 text-sm shadow-sm">{error}</p>
         ) : !rows ? (
-          <p className="mt-6 text-ink/60" aria-live="polite">Loading your chats…</p>
+          <p className="mt-6 text-muted" aria-live="polite">Loading your chats…</p>
         ) : rows.length === 0 ? (
-          <div className="mt-6 rounded-3xl bg-card p-6 text-center backdrop-blur">
-            <p className="font-serif text-xl">No chats yet</p>
-            <p className="mt-1 text-sm text-ink/70">Say hi to someone who shares your vibe.</p>
-            <Link href="/buddies" className="mt-4 inline-block rounded-full bg-olive px-5 py-2 text-white hover:bg-olive-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark focus-visible:ring-offset-2">
-              Find buddies
+          <div className="mt-6 rounded-2xl border border-line bg-white p-8 text-center shadow-sm">
+            <p className="display text-3xl">No chats yet</p>
+            <p className="mt-2 text-sm text-muted">Say hi to someone who shares your vibe.</p>
+            <Link href="/buddies" className="mt-5 inline-block rounded-xl bg-ink px-5 py-3 font-medium text-white transition hover:-translate-y-0.5 motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
+              Find a buddy →
             </Link>
           </div>
         ) : (
           <ul className="mt-6 space-y-3">
-            {rows.map((r) => (
-              <li key={r.id}>
-                <Link href={`/chats/${r.id}`} className="block rounded-3xl bg-card p-4 backdrop-blur transition hover:bg-card-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-serif text-lg">{r.other?.name ?? "Buddy"}</span>
-                    <time dateTime={r.at} className="shrink-0 text-xs text-ink/60">{ago(r.at)}</time>
-                  </div>
-                  <p className="mt-1 truncate text-sm text-ink/70">{r.last?.body ?? "No messages yet — say hi!"}</p>
-                </Link>
-              </li>
-            ))}
+            {rows.map((r) => {
+              const name = r.other?.name ?? "Buddy";
+              return (
+                <li key={r.id}>
+                  <Link href={`/chats/${r.id}`} className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-sm transition hover:-translate-y-0.5 motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                    <span aria-hidden="true" className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-xl font-semibold text-ink ${avatar(name)}`}>
+                      {name.charAt(0).toUpperCase()}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="font-display text-lg font-semibold text-ink">{name}</span>
+                        <time dateTime={r.at} className="shrink-0 text-xs text-muted">{ago(r.at)}</time>
+                      </span>
+                      <span className="mt-0.5 block truncate text-sm text-muted">{r.last?.body ?? "No messages yet — say hi!"}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         )}
       </main>

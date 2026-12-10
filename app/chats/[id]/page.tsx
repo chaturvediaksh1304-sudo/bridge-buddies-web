@@ -9,6 +9,7 @@ import type { Conversation, Message, Profile } from "@/lib/types";
 
 const ICEBREAKERS = ["Want to grab coffee this week?", "Any good quiet study spots?", "What do you miss from home?"];
 const MAX = 1000;
+const AVATARS = ["bg-peach", "bg-sky", "bg-lime"];
 // Realtime echoes our own insert too, so dedupe by id.
 const append = (m: Message) => (cur: Message[] | null) => (cur?.some((x) => x.id === m.id) ? cur : [...(cur ?? []), m]);
 
@@ -93,29 +94,36 @@ export default function ThreadPage() {
   return (
     <div className="flex min-h-dvh flex-col">
       <Nav />
-      <header className="mx-auto w-full max-w-md px-4 pt-4">
-        <Link href="/chats" className="text-sm text-ink/70 underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark rounded">
+      <header className="mx-auto w-full max-w-2xl px-4 pt-4">
+        <Link href="/chats" className="inline-block rounded-xl bg-paper px-3 py-1.5 text-sm text-ink transition hover:bg-sky/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
           ← All chats
         </Link>
-        <h1 className="mt-2 font-serif text-3xl">{them?.name ?? (loadError ? "Chat" : "…")}</h1>
-        {them?.home && <p className="text-sm text-ink/70">{them.home}</p>}
-        {them?.is_demo && <p className="mt-2 inline-block rounded-full bg-card-soft px-3 py-1 text-xs text-ink/70">Demo buddy — replies automatically</p>}
+        <div className="mt-4 flex items-center gap-4 border-b border-line pb-4">
+          <span aria-hidden="true" className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-display text-2xl font-semibold text-ink ${them ? AVATARS[them.name.charCodeAt(0) % AVATARS.length] : "bg-paper"}`}>
+            {them?.name.charAt(0).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <h1 className="display text-3xl md:text-4xl">{them?.name ?? (loadError ? "Chat" : "…")}</h1>
+            {them?.home && <p className="text-sm text-muted">{them.home}</p>}
+          </div>
+        </div>
+        {them?.is_demo && <p className="mt-3 inline-block rounded-xl bg-lime/50 px-3 py-1 text-xs text-ink">Demo buddy — replies automatically</p>}
       </header>
 
-      <main className="mx-auto w-full max-w-md flex-1 px-4 py-4" aria-live="polite">
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-4" aria-live="polite">
         {loadError ? (
-          <p role="alert" className="rounded-3xl bg-card p-4 text-sm">{loadError}</p>
+          <p role="alert" className="rounded-2xl border border-line bg-white p-4 text-sm shadow-sm">{loadError}</p>
         ) : !msgs ? (
-          <p className="text-ink/60">Loading messages…</p>
+          <p className="text-muted">Loading messages…</p>
         ) : empty ? (
-          <p className="mt-8 text-center font-serif text-lg text-ink/70">Start small — a quick hello goes a long way.</p>
+          <p className="mt-10 text-center font-display text-xl font-semibold text-muted">Start small — a quick hello goes a long way.</p>
         ) : (
           <ul className="space-y-2">
             {msgs.map((m) => {
               const mine = m.sender === me?.id;
               return (
                 <li key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                  <p className={`max-w-[80%] whitespace-pre-wrap break-words rounded-3xl px-4 py-2 ${mine ? "bg-olive text-white" : "bg-card backdrop-blur"}`}>
+                  <p className={`max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 ${mine ? "rounded-br-md bg-ink text-white" : "rounded-bl-md bg-paper text-ink"}`}>
                     {m.body}
                   </p>
                 </li>
@@ -126,18 +134,18 @@ export default function ThreadPage() {
       </main>
 
       {!loadError && (
-        <footer className="sticky bottom-0 mx-auto w-full max-w-md px-4 pb-4">
+        <footer className="sticky bottom-0 mx-auto w-full max-w-2xl bg-white/80 px-4 pb-4 pt-2 backdrop-blur">
           {empty && (
             <div className="mb-2 flex flex-wrap gap-2">
               {ICEBREAKERS.map((t) => (
                 <button key={t} type="button" onClick={() => { setDraft(t); input.current?.focus(); }}
-                  className="rounded-full bg-card px-3 py-1.5 text-sm backdrop-blur hover:bg-card-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark">
+                  className="rounded-xl bg-sky/40 px-3 py-1.5 text-sm text-ink transition hover:bg-sky focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
                   {t}
                 </button>
               ))}
             </div>
           )}
-          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-3xl bg-card p-2 backdrop-blur">
+          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-end gap-2 rounded-2xl border border-line bg-white p-2 shadow-sm">
             <label htmlFor="composer" className="sr-only">Message {them?.name ?? "your buddy"}</label>
             <textarea
               id="composer"
@@ -150,11 +158,11 @@ export default function ThreadPage() {
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); }
               }}
               placeholder="Say something kind…"
-              className="max-h-32 flex-1 resize-none bg-transparent px-3 py-2 outline-none placeholder:text-ink/50"
+              className="max-h-32 flex-1 resize-none bg-transparent px-3 py-2 text-ink outline-none placeholder:text-muted"
             />
             <button type="submit" disabled={!draft.trim() || pending || !me}
-              className="rounded-full bg-olive px-5 py-2 text-white hover:bg-olive-dark disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark focus-visible:ring-offset-2">
-              {pending ? "Sending…" : "Send"}
+              className="rounded-xl bg-lime px-5 py-2.5 font-medium text-ink transition hover:-translate-y-0.5 motion-reduce:transform-none disabled:translate-y-0 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
+              {pending ? "Sending…" : "Send →"}
             </button>
           </form>
           {sendError && <p role="alert" className="mt-2 text-sm text-ink">{sendError}</p>}
