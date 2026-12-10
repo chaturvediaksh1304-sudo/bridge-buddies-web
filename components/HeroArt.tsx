@@ -43,7 +43,7 @@ function Blob({ x, color, waving, flip }: { x: number; color: string; waving?: b
 
 export default function HeroArt() {
   return (
-    <svg viewBox="0 120 1200 300" className="h-auto max-h-[42vh] w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 100 1200 320" className="h-auto max-h-[42vh] w-full" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={{ stopColor: c("lime") }} stopOpacity="0.45" />
