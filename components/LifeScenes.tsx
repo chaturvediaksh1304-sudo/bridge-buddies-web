@@ -98,7 +98,7 @@ export default function LifeScenes() {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-6xl px-4 py-20 md:px-6">
-        <h2 className="display text-center text-ink">Real moments, not just matches</h2>
+        <h2 className="display text-center text-5xl text-ink md:text-7xl">Real moments, not just matches</h2>
         <p className="mx-auto mt-4 max-w-xl text-center text-muted">
           Bridge Buddies is about the coffee, the study nights and the walks that come after you say hi.
         </p>
