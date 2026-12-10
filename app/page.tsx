@@ -51,15 +51,15 @@ export default function Home() {
             aria-label="Main"
             className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-line bg-white px-3 py-2.5 text-ink shadow-sm md:px-4"
           >
-            <Link href="/" className={`flex items-center gap-2 rounded-xl px-1 font-display text-lg font-semibold tracking-tight ${focus}`}>
+            <Link href="/" className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-1 font-display text-base font-semibold tracking-tight md:text-lg ${focus}`}>
               <Mark />
               bridge buddies
             </Link>
-            <div className="flex items-center gap-1 md:gap-3">
-              <Link href="/login" className={`rounded-xl px-3 py-2 text-sm font-medium hover:bg-paper ${focus}`}>
+            <div className="flex items-center gap-0.5 md:gap-3">
+              <Link href="/login" className={`whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-medium hover:bg-paper md:px-3 ${focus}`}>
                 Log in
               </Link>
-              <Link href={ctaHref} className={`rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-ink/85 ${focus}`}>
+              <Link href={ctaHref} className={`whitespace-nowrap rounded-xl bg-ink px-3 py-2 text-sm font-medium text-white hover:bg-ink/85 md:px-4 ${focus}`}>
                 Find my buddy
               </Link>
             </div>
