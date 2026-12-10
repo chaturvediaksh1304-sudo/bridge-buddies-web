@@ -1,29 +1,35 @@
 // Original illustrations: blob buddies (same style as HeroArt) doing everyday things together.
 const c = (token: string) => `var(--color-${token})`;
 
-function Buddy({ x, y, color, flip, arm }: { x: number; y: number; color: string; flip?: boolean; arm?: "wave" | "point" }) {
+function Buddy({ x, y, color, flip, arm, alt }: { x: number; y: number; color: string; flip?: boolean; arm?: "wave" | "point"; alt?: boolean }) {
   const d = flip ? -1 : 1;
   return (
     <g transform={`translate(${x} ${y})`}>
       <ellipse cx="0" cy="40" rx="26" ry="5" style={{ fill: c("ink") }} opacity="0.15" />
-      {arm === "wave" && <ellipse cx={30 * d} cy="-28" rx="8" ry="18" transform={`rotate(${30 * d} ${30 * d} -28)`} style={{ fill: c(color) }} />}
+      <g className={alt ? "anim-bob-alt" : "anim-bob"}>
+      {arm === "wave" && <g className="anim-wave"><ellipse cx={30 * d} cy="-28" rx="8" ry="18" transform={`rotate(${30 * d} ${30 * d} -28)`} style={{ fill: c(color) }} /></g>}
       {arm === "point" && <ellipse cx={36 * d} cy="8" rx="18" ry="7" transform={`rotate(${15 * d} ${36 * d} 8)`} style={{ fill: c(color) }} />}
       <path d="M-30 30 C-34 -20 -20 -40 0 -40 C20 -40 34 -20 30 30 C20 40 -20 40 -30 30 Z" style={{ fill: c(color) }} />
       <ellipse cx={-10 * d} cy="-22" rx="9" ry="6" fill="white" opacity="0.5" />
-      <circle cx={4 * d} cy="-6" r="3.5" style={{ fill: c("ink") }} />
-      <circle cx={16 * d} cy="-6" r="3.5" style={{ fill: c("ink") }} />
+      <g className="anim-blink">
+        <circle cx={4 * d} cy="-6" r="3.5" style={{ fill: c("ink") }} />
+        <circle cx={16 * d} cy="-6" r="3.5" style={{ fill: c("ink") }} />
+      </g>
       <path d={`M${2 * d} 6 Q${8 * d} 12 ${14 * d} 6`} fill="none" strokeWidth="3" strokeLinecap="round" style={{ stroke: c("ink") }} />
+      </g>
     </g>
   );
 }
 
-function Bubble({ x, y, text, tailLeft }: { x: number; y: number; text: string; tailLeft?: boolean }) {
+function Bubble({ x, y, text, tailLeft, delay = "0s" }: { x: number; y: number; text: string; tailLeft?: boolean; delay?: string }) {
   const tx = tailLeft ? -14 : 14;
   return (
     <g transform={`translate(${x} ${y})`}>
+      <g className="anim-pop" style={{ ["--delay" as string]: delay } as React.CSSProperties}>
       <rect x="-30" y="-20" width="60" height="36" rx="18" fill="white" />
       <path d={`M${tx - 6} 14 L${tx} 28 L${tx + 6} 14 Z`} fill="white" />
       <text y="5" textAnchor="middle" fontSize="18" fontWeight="700" style={{ fill: c("ink") }}>{text}</text>
+      </g>
     </g>
   );
 }
@@ -35,14 +41,14 @@ function Coffee() {
       <rect x="40" y="40" width="90" height="70" rx="10" style={{ fill: c("sky") }} opacity="0.4" />
       <line x1="85" y1="40" x2="85" y2="110" stroke="white" strokeWidth="4" />
       <Buddy x={120} y={190} color="sky" />
-      <Buddy x={280} y={190} color="peach" flip />
+      <Buddy x={280} y={190} color="peach" flip alt />
       <rect x="140" y="200" width="120" height="12" rx="6" style={{ fill: c("forest-deep") }} />
       <rect x="194" y="212" width="12" height="60" style={{ fill: c("forest-deep") }} />
       <rect x="160" y="182" width="20" height="18" rx="4" fill="white" />
       <rect x="220" y="182" width="20" height="18" rx="4" fill="white" />
-      <path d="M166 174 q4 -8 0 -14 M234 174 q4 -8 0 -14" fill="none" strokeWidth="2.5" strokeLinecap="round" style={{ stroke: c("muted") }} opacity="0.6" />
+      <g className="anim-steam"><path d="M166 174 q4 -8 0 -14 M234 174 q4 -8 0 -14" fill="none" strokeWidth="2.5" strokeLinecap="round" style={{ stroke: c("muted") }} opacity="0.6" /></g>
       <Bubble x={100} y={110} text="hi!" />
-      <Bubble x={300} y={110} text="☕" tailLeft />
+      <Bubble x={300} y={110} text="☕" tailLeft delay="2.4s" />
     </svg>
   );
 }
@@ -56,13 +62,13 @@ function Study() {
         <rect key={i} x={40 + i * 20} y="48" width="12" height="52" rx="2" style={{ fill: c(i % 2 ? "peach" : "forest") }} />
       ))}
       <Buddy x={140} y={180} color="lime" arm="point" />
-      <Buddy x={250} y={180} color="peach" flip />
+      <Buddy x={250} y={180} color="peach" flip alt />
       <rect x="40" y="215" width="320" height="14" rx="7" style={{ fill: c("forest-deep") }} />
       <path d="M170 213 L195 200 L220 213 L245 200 L245 210 L220 215 L195 210 Z" fill="white" />
       <line x1="330" y1="215" x2="330" y2="160" strokeWidth="4" style={{ stroke: c("ink") }} />
       <path d="M312 165 L330 140 L348 165 Z" style={{ fill: c("lime") }} />
       <Bubble x={120} y={100} text="💡" />
-      <Bubble x={270} y={100} text="oh!" tailLeft />
+      <Bubble x={270} y={100} text="oh!" tailLeft delay="2.4s" />
     </svg>
   );
 }
@@ -81,9 +87,9 @@ function Walk() {
       ))}
       <path d="M0 300 Q200 190 400 300 Z" style={{ fill: c("paper") }} />
       <Buddy x={160} y={220} color="sky" arm="wave" flip />
-      <Buddy x={240} y={220} color="peach" flip />
+      <Buddy x={240} y={220} color="peach" flip alt />
       <Bubble x={120} y={130} text="👋" />
-      <Bubble x={280} y={130} text="hey!" tailLeft />
+      <Bubble x={280} y={130} text="hey!" tailLeft delay="2.4s" />
     </svg>
   );
 }
