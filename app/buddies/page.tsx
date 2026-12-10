@@ -50,38 +50,59 @@ export default function BuddiesPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-md px-4 pb-24 pt-6">
-        <h1 className="font-serif text-4xl text-ink">Your buddies</h1>
-        <p className="mt-1 text-ink/70">Ranked by comfort, not by volume</p>
+      <main className="mx-auto max-w-2xl px-4 pb-24 pt-6 md:pt-10">
+        <header className="grain relative overflow-hidden rounded-[2.5rem] bg-forest px-6 py-10 text-white md:px-10 md:py-14">
+          <h1 className="display text-5xl md:text-6xl">Your buddies</h1>
+          <p className="mt-3 text-white/80 md:text-lg">Ranked by comfort, not by volume</p>
+          {matches && matches.length > 0 && (
+            <span className="mt-6 inline-block rounded-xl bg-lime px-3 py-1.5 text-sm font-medium text-ink">
+              {matches.length} {matches.length === 1 ? "match" : "matches"}
+            </span>
+          )}
+        </header>
 
         {error && (
-          <p role="alert" className="mt-6 rounded-3xl bg-card p-4 text-sm text-ink">
+          <p role="alert" className="mt-8 rounded-2xl border border-line bg-paper p-4 text-sm text-ink">
             {error}
           </p>
         )}
 
         {!error && matches === null && (
-          <p className="mt-6 animate-pulse text-ink/60" aria-live="polite">
-            Finding people you&apos;d feel comfortable with…
-          </p>
+          <div className="mt-8 space-y-5" aria-live="polite">
+            <p className="sr-only">Finding people you&apos;d feel comfortable with…</p>
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                aria-hidden="true"
+                className="flex animate-pulse gap-4 rounded-2xl border border-line bg-white p-5 shadow-sm motion-reduce:animate-none"
+              >
+                <div className="h-16 w-16 shrink-0 rounded-2xl bg-paper" />
+                <div className="flex-1 space-y-3 py-1">
+                  <div className="h-4 w-1/3 rounded-full bg-paper" />
+                  <div className="h-3 w-1/4 rounded-full bg-paper" />
+                  <div className="h-3 w-2/3 rounded-full bg-paper" />
+                </div>
+              </div>
+            ))}
+          </div>
         )}
 
         {matches?.length === 0 && (
-          <div className="mt-6 rounded-3xl bg-card p-6 text-center backdrop-blur">
-            <p className="font-serif text-xl text-ink">No matches yet</p>
-            <p className="mt-2 text-sm text-ink/70">
+          <div className="mt-8 rounded-[2rem] bg-paper p-8 text-center md:p-10">
+            <p className="display text-3xl text-ink">No matches yet</p>
+            <p className="mx-auto mt-3 max-w-sm text-sm text-muted">
               Adding more interests, languages and bubbles helps us find people you&apos;d click with.
             </p>
             <Link
               href="/onboarding"
-              className="mt-4 inline-block rounded-full bg-olive px-5 py-2 text-sm font-medium text-white hover:bg-olive-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-dark"
+              className="mt-6 inline-block rounded-xl bg-lime px-5 py-3 text-sm font-medium text-ink transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              Edit your profile
+              Edit your profile →
             </Link>
           </div>
         )}
 
-        <div className="mt-6 space-y-4">
+        <div className="mt-8 space-y-5">
           {matches?.map((m) => (
             <BuddyCard
               key={m.profile.id}
