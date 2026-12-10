@@ -121,6 +121,19 @@ try {
     return `conversation=${ctx.conv}, B got message id=${msg.id} in ${Date.now() - t0}ms`;
   });
 
+  await check("3b live waves: a signed-out visitor sees the say-hi as an anonymized wave, but not the chat", async () => {
+    const visitor = createClient(URL_, ANON, opts);
+    const { data: waves, error } = await visitor.from("waves").select("*").eq("conversation_id", ctx.conv);
+    if (error) throw new Error(`anon read waves: ${error.message}`);
+    assert(waves.length === 1, `expected 1 wave for the A–B conversation, got ${waves.length}`);
+    const w = waves[0];
+    assert(w.from_home === "Seoul, South Korea" && w.to_home === "Ann Arbor, Michigan", `wrong direction/homes: ${JSON.stringify(w)}`);
+    assert(!JSON.stringify(w).includes("Eval"), "wave leaks a name");
+    const { data: convs } = await visitor.from("conversations").select("id").eq("id", ctx.conv);
+    assert((convs ?? []).length === 0, "anon can read the private conversation");
+    return `anon sees wave ${w.from_home} → ${w.to_home}; anon sees 0 conversations`;
+  });
+
   await check("4 RLS: C cannot create a demo profile", async () => {
     const { error } = await ctx.C.client.from("profiles").insert({ user_id: ctx.C.uid, name: `Eval Fake ${run}`, is_demo: true });
     assert(error, "insert with is_demo=true SUCCEEDED — anyone could impersonate an auto-replying demo buddy");

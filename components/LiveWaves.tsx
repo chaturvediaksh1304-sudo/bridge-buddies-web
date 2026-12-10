@@ -19,7 +19,8 @@ function ago(iso: string, now: number) {
 export default function LiveWaves() {
   // null = still loading; [] = empty or failed (both show the CTA, never an error).
   const [waves, setWaves] = useState<Wave[] | null>(null);
-  const [now, setNow] = useState(() => Date.now());
+  // Set from effects only: reading the clock during render breaks prerendering.
+  const [now, setNow] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -29,7 +30,11 @@ export default function LiveWaves() {
       .order("created_at", { ascending: false })
       .limit(MAX)
       .then(
-        ({ data, error }) => alive && setWaves(error ? [] : ((data as Wave[]) ?? [])),
+        ({ data, error }) => {
+          if (!alive) return;
+          setNow(Date.now());
+          setWaves(error ? [] : ((data as Wave[]) ?? []));
+        },
         () => alive && setWaves([]),
       );
 

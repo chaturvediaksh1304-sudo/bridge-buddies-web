@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import HeroArt from "@/components/HeroArt";
+import LifeScenes from "@/components/LifeScenes";
+import LiveWaves from "@/components/LiveWaves";
 
 const steps = [
   { title: "Pick your comfort bubbles", body: "Introvert, homesick, new to campus — plus your interests, languages and pace." },
@@ -125,6 +127,8 @@ export default function Home() {
         </ol>
       </section>
 
+      <LifeScenes />
+
       <section className="px-4 md:px-10">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 rounded-[2.5rem] bg-lime px-6 py-12 text-ink md:flex-row md:items-center md:justify-between md:px-12 md:py-16">
           <p className="display max-w-2xl text-4xl md:text-6xl">Your campus buddy is one tap away.</p>
@@ -133,6 +137,10 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <div className="mt-10">
+        <LiveWaves />
+      </div>
 
       <footer className="mt-auto px-4 py-10 text-center text-xs text-muted">
         Built on Supabase Auth · Postgres · Realtime — Supabase Builder Day NYC 2026
