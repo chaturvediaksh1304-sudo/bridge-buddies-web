@@ -20,27 +20,38 @@ export default function Nav() {
   }
 
   const item =
-    "rounded-full px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark";
+    "rounded-xl px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink";
 
   return (
-    <nav aria-label="Main" className="sticky top-0 z-10 mx-auto w-full max-w-md px-4 pt-4">
-      <div className="flex items-center justify-between gap-1 rounded-full bg-card p-1 backdrop-blur shadow-sm">
-        {links.map(({ href, label }) => {
-          const active = pathname === href || pathname.startsWith(href + "/");
-          return (
-            <Link
-              key={href}
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className={`${item} ${active ? "bg-olive text-white" : "text-ink hover:bg-card-soft"}`}
-            >
-              {label}
-            </Link>
-          );
-        })}
-        <button type="button" onClick={signOut} className={`${item} text-ink/70 hover:bg-card-soft`}>
-          Sign out
-        </button>
+    <nav aria-label="Main" className="sticky top-3 z-10 mx-auto w-full max-w-2xl px-4">
+      <div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white/90 p-1.5 shadow-sm backdrop-blur">
+        <Link
+          href="/buddies"
+          className="flex items-center gap-2 rounded-xl px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+        >
+          <span aria-hidden className="grid size-7 place-items-center rounded-lg bg-forest text-xs font-semibold text-lime">
+            bb
+          </span>
+          <span className="display hidden text-base sm:inline">bridge buddies</span>
+        </Link>
+        <div className="flex items-center gap-1">
+          {links.map(({ href, label }) => {
+            const active = pathname === href || pathname.startsWith(href + "/");
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`${item} ${active ? "bg-ink text-white" : "text-ink hover:bg-paper"}`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <button type="button" onClick={signOut} className={`${item} text-muted hover:text-ink`}>
+            Sign out
+          </button>
+        </div>
       </div>
     </nav>
   );

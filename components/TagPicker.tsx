@@ -25,8 +25,8 @@ export default function TagPicker({ label, options, value, onChange }: Props) {
   };
 
   return (
-    <fieldset className="space-y-2">
-      <legend className="mb-2 text-sm font-medium">{label}</legend>
+    <fieldset className="space-y-3">
+      <legend className="mb-3 text-sm font-semibold">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {all.map((tag) => {
           const on = value.includes(tag);
@@ -36,10 +36,11 @@ export default function TagPicker({ label, options, value, onChange }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => toggle(tag)}
-              className={`rounded-full px-3 py-1.5 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark ${
-                on ? "bg-olive text-white" : "bg-card-soft text-ink hover:bg-card"
+              className={`rounded-xl px-3 py-1.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+                on ? "bg-sky font-medium text-ink" : "bg-paper text-ink hover:bg-sky/40"
               }`}
             >
+              {on && <span aria-hidden className="mr-1">✓</span>}
               {tag}
             </button>
           );
@@ -60,13 +61,13 @@ export default function TagPicker({ label, options, value, onChange }: Props) {
             }
           }}
           placeholder="Add your own"
-          className="min-w-0 flex-1 rounded-full bg-card-soft px-3 py-1.5 text-sm placeholder:text-ink/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark"
+          className="min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 py-1.5 text-sm placeholder:text-muted focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
         />
         <button
           type="button"
           onClick={add}
           disabled={!custom.trim()}
-          className="rounded-full bg-card px-3 py-1.5 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark"
+          className="rounded-xl bg-ink px-4 py-1.5 text-sm font-medium text-white transition disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
         >
           Add
         </button>
