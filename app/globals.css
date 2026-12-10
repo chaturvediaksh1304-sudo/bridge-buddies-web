@@ -14,15 +14,6 @@
 
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), system-ui, sans-serif;
-
-  /* Legacy aliases (pre-restyle). Do not use in new code; removed once every screen is migrated. */
-  --color-cream: var(--color-paper);
-  --color-sage: var(--color-paper);
-  --color-olive: var(--color-ink);
-  --color-olive-dark: var(--color-ink);
-  --color-card: #ffffff;
-  --color-card-soft: var(--color-paper);
-  --font-serif: var(--font-display);
 }
 
 html {
