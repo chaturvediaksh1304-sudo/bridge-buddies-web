@@ -50,3 +50,33 @@ body {
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+/* Motion. Everything is opt-in via class and disabled for prefers-reduced-motion.
+   SVG parts: add className="anim-*" to a <g>; transform-box keeps origins local to the element. */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-bob, .anim-bob-alt, .anim-wave, .anim-drift, .anim-pop, .anim-steam, .anim-shimmer, .anim-blink {
+    transform-box: fill-box;
+  }
+  .anim-bob { animation: bb-bob 3s ease-in-out infinite; transform-origin: 50% 100%; }
+  .anim-bob-alt { animation: bb-bob 3s ease-in-out 1.5s infinite; transform-origin: 50% 100%; }
+  .anim-wave { animation: bb-wave 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  .anim-drift { animation: bb-drift 14s ease-in-out infinite alternate; }
+  .anim-shimmer { animation: bb-shimmer 4s ease-in-out infinite; }
+  .anim-blink { animation: bb-blink 5s steps(1) infinite; transform-origin: 50% 50%; }
+  .anim-steam { animation: bb-steam 2.4s ease-out infinite; transform-origin: 50% 100%; }
+  /* Speech bubbles: set --delay inline (e.g. style={{ "--delay": "1.2s" }}) to sequence a conversation. */
+  .anim-pop { animation: bb-pop 4.8s ease-in-out var(--delay, 0s) infinite both; transform-origin: 50% 100%; }
+
+  @supports (animation-timeline: view()) {
+    .reveal { animation: bb-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  }
+}
+
+@keyframes bb-bob { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-6%) scaleY(1.03); } }
+@keyframes bb-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-18deg); } 75% { transform: rotate(14deg); } }
+@keyframes bb-drift { from { transform: translateX(-4%); } to { transform: translateX(6%); } }
+@keyframes bb-shimmer { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+@keyframes bb-blink { 0%, 92%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
+@keyframes bb-steam { 0% { opacity: 0; transform: translateY(10%) scaleY(0.8); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-40%) scaleY(1.1); } }
+@keyframes bb-pop { 0%, 8% { opacity: 0; transform: scale(0.4) translateY(10%); } 16%, 60% { opacity: 1; transform: scale(1) translateY(0); } 70%, 100% { opacity: 0; transform: scale(0.9) translateY(-6%); } }
+@keyframes bb-reveal { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
