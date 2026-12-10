@@ -22,7 +22,6 @@ export default function ThreadPage() {
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
   const [sendError, setSendError] = useState("");
-  const bottom = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -42,7 +41,7 @@ export default function ThreadPage() {
 
         const [{ data: other, error: e2 }, { data: rows, error: e3 }] = await Promise.all([
           supabase.from("profiles").select("*").eq("id", otherId).single(),
-          supabase.from("messages").select("*").eq("conversation_id", id).order("created_at"),
+          supabase.from("messages").select("*").eq("conversation_id", id).order("created_at").order("id"),
         ]);
         if (e2) throw e2;
         if (e3) throw e3;
@@ -52,7 +51,7 @@ export default function ThreadPage() {
         // Merge with anything realtime already delivered.
         setMsgs((cur) => {
           const all = [...(rows as Message[]), ...(cur ?? [])];
-          return all.filter((m, i) => all.findIndex((x) => x.id === m.id) === i).sort((x, y) => x.created_at.localeCompare(y.created_at));
+          return all.filter((m, i) => all.findIndex((x) => x.id === m.id) === i).sort((x, y) => x.created_at.localeCompare(y.created_at) || x.id - y.id);
         });
       } catch (e) {
         if (!cancelled) setLoadError(e instanceof Error ? e.message : "Couldn't load this chat.");
@@ -70,7 +69,8 @@ export default function ThreadPage() {
   }, [id, router]);
 
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    // Scroll the document, not a sentinel, so the newest bubble clears the sticky composer.
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   }, [msgs]);
 
   async function send() {
@@ -120,7 +120,6 @@ export default function ThreadPage() {
             })}
           </ul>
         )}
-        <div ref={bottom} />
       </main>
 
       {!loadError && (

@@ -41,7 +41,7 @@ export default function ChatsPage() {
         const [{ data: people, error: e2 }, { data: msgs, error: e3 }] = await Promise.all([
           supabase.from("profiles").select("*").in("id", otherIds),
           // ponytail: pulls every message to find the latest per thread; fine for demo-sized data, use a view/RPC if threads grow.
-          supabase.from("messages").select("*").in("conversation_id", ids).order("created_at", { ascending: false }),
+          supabase.from("messages").select("*").in("conversation_id", ids).order("created_at", { ascending: false }).order("id", { ascending: false }),
         ]);
         if (e2) throw e2;
         if (e3) throw e3;
