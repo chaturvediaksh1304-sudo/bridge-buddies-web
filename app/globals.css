@@ -1,26 +1,21 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Bridge Buddies tokens. Use these utilities (bg-cream, text-ink, bg-olive, font-serif...), never raw hex. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-cream: #F4E0AC;
+  --color-sage: #D6DDC6;
+  --color-olive: #8E9E6E;
+  --color-olive-dark: #6F7D53;
+  --color-ink: #10120C;
+  --color-card: rgb(255 255 255 / 0.58);
+  --color-card-soft: rgb(255 255 255 / 0.32);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #F4E0AC 0%, #D6DDC6 55%, #b9c49f 100%) fixed;
+  font-family: var(--font-sans);
 }
