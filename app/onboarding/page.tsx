@@ -77,7 +77,7 @@ export default function OnboardingPage() {
   return (
     <>
       {existing && <Nav />}
-      <main className="mx-auto max-w-2xl px-4 py-10 md:py-14">
+      <main className="mx-auto w-full max-w-2xl px-4 py-10 md:py-14">
         <h1 className="display text-[clamp(2.5rem,7vw,4rem)]">{existing ? "Your profile" : "Tell us about you"}</h1>
         <p className="mt-3 mb-8 text-lg text-muted">A few taps. We use this to find people you&apos;ll feel easy around.</p>
 

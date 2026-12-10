@@ -64,7 +64,7 @@ export default function ChatsPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-2xl px-4 pb-16 pt-6">
+      <main className="mx-auto w-full max-w-2xl px-4 pb-16 pt-6">
         <header className="grain relative overflow-hidden rounded-[2.5rem] bg-forest px-6 py-10 text-white md:px-10 md:py-14">
           <h1 className="display text-5xl md:text-6xl">Chats</h1>
           <p className="mt-3 max-w-md text-white/80">Your conversations with buddies, newest first.</p>

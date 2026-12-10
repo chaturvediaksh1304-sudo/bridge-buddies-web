@@ -50,7 +50,7 @@ export default function BuddiesPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-2xl px-4 pb-24 pt-6 md:pt-10">
+      <main className="mx-auto w-full max-w-2xl px-4 pb-24 pt-6 md:pt-10">
         <header className="grain relative overflow-hidden rounded-[2.5rem] bg-forest px-6 py-10 text-white md:px-10 md:py-14">
           <h1 className="display text-5xl md:text-6xl">Your buddies</h1>
           <p className="mt-3 text-white/80 md:text-lg">Ranked by comfort, not by volume</p>
