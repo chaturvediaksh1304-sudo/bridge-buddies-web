@@ -102,3 +102,32 @@ select * from (values
   ('Jordan', 'Grand Rapids, Michigan', false, array['English'], array['Music','Gaming','Hiking'], array['Want more friends','Night owl'], 'chill', 'Guitar, video games, and late-night diner runs.', true)
 ) as v(name, home, is_international, languages, interests, bubbles, pace, bio, is_demo)
 where not exists (select 1 from public.profiles where is_demo);
+
+-- Live waves: an anonymized public feed of "Say hi" events (hometowns only), streamed on the landing page.
+create table if not exists public.waves (
+  id bigint generated always as identity primary key,
+  conversation_id uuid not null references public.conversations on delete cascade,
+  from_home text not null default '',
+  to_home text not null default '',
+  created_at timestamptz not null default now()
+);
+alter table public.waves enable row level security;
+drop policy if exists "waves are public" on public.waves;
+create policy "waves are public" on public.waves for select to anon, authenticated using (true);
+
+create or replace function public.record_wave() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare me uuid := public.my_profile_id();
+begin
+  insert into waves (conversation_id, from_home, to_home)
+  select new.id,
+    (select home from profiles where id = coalesce(me, new.a)),
+    (select home from profiles where id = case when coalesce(me, new.a) = new.a then new.b else new.a end);
+  return new;
+end $$;
+drop trigger if exists record_wave on public.conversations;
+create trigger record_wave after insert on public.conversations for each row execute function public.record_wave();
+
+do $$ begin
+  alter publication supabase_realtime add table public.waves;
+exception when duplicate_object then null; end $$;
