@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Bridge Buddies tokens — bold, playful, high-contrast. Use these utilities, never raw hex. */
-@theme inline {
+@theme inline static {
   --color-forest: #0E5B3E;      /* hero / brand ground */
   --color-forest-deep: #093F2B;
   --color-lime: #D4E21B;        /* accent CTA, highlights */
