@@ -1,25 +1,61 @@
 @import "tailwindcss";
 
-/* Bridge Buddies tokens. Use these utilities (bg-cream, text-ink, bg-olive, font-serif...), never raw hex. */
+/* Bridge Buddies tokens — bold, playful, high-contrast. Use these utilities, never raw hex. */
 @theme inline {
-  --color-cream: #F4E0AC;
-  --color-sage: #D6DDC6;
-  --color-olive: #8E9E6E;
-  --color-olive-dark: #6F7D53;
-  --color-ink: #10120C;
-  --color-card: rgb(255 255 255 / 0.58);
-  --color-card-soft: rgb(255 255 255 / 0.32);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
+  --color-forest: #0E5B3E;      /* hero / brand ground */
+  --color-forest-deep: #093F2B;
+  --color-lime: #D4E21B;        /* accent CTA, highlights */
+  --color-sky: #8EDBF5;         /* active chips, "why you match" */
+  --color-peach: #FFB38A;       /* warm accent for avatars/illustration */
+  --color-paper: #F4F2EC;       /* off-white containers */
+  --color-ink: #0A0A0A;
+  --color-muted: #5B5B57;
+  --color-line: rgb(10 10 10 / 0.08);
+
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), system-ui, sans-serif;
+
+  /* Legacy aliases (pre-restyle). Do not use in new code; removed once every screen is migrated. */
+  --color-cream: var(--color-paper);
+  --color-sage: var(--color-paper);
+  --color-olive: var(--color-ink);
+  --color-olive-dark: var(--color-ink);
+  --color-card: #ffffff;
+  --color-card-soft: var(--color-paper);
+  --font-serif: var(--font-display);
 }
 
 html {
-  background: #b9c49f;
+  background: #ffffff;
 }
 
 body {
   min-height: 100dvh;
   color: var(--color-ink);
-  background: linear-gradient(180deg, #F4E0AC 0%, #D6DDC6 55%, #b9c49f 100%) fixed;
+  background: #ffffff;
   font-family: var(--font-sans);
+}
+
+/* Display type: huge, tight. Apply with className="display". */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+/* Film-grain texture for forest grounds. Apply with className="grain" on a relative container. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
