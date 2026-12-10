@@ -58,8 +58,11 @@ export default function ThreadPage() {
       }
     })();
 
+    // Unique topic per effect run: supabase.channel() returns an existing channel with the same
+    // topic, and on a quick remount (Strict Mode, back/forward) that one is still leaving, so the
+    // new subscription would silently never join.
     const channel = supabase
-      .channel("messages:" + id)
+      .channel(`messages:${id}:${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: "conversation_id=eq." + id }, (p) => setMsgs(append(p.new as Message)))
       .subscribe();
     return () => {
