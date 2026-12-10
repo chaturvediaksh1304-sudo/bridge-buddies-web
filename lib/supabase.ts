@@ -1,10 +1,17 @@
 import { createClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+// Client pages are prerendered at build time, where env may be absent. Only on the server
+// (prerender, no network calls happen there) fall back to an inert placeholder; in the
+// browser a missing env still throws, loudly.
+const prerender = typeof window === "undefined" && (!url || !key);
 
 // Browser client. Session lives in localStorage; every page is a client component.
-export const supabase = createClient(url, key);
+export const supabase = prerender
+  ? createClient("http://localhost", "env-missing-at-build")
+  : createClient(url!, key!);
 
 export async function myProfile() {
   const { data: { user } } = await supabase.auth.getUser();
