@@ -52,7 +52,9 @@ async function user(tag) {
   const client = createClient(URL_, ANON, opts);
   const { data: s, error: e2 } = await client.auth.signInWithPassword({ email, password });
   if (e2) throw new Error(`signIn(${tag}): ${e2.message}`);
-  await client.realtime.setAuth(s.session.access_token);
+  // No manual realtime.setAuth: the browser app relies on supabase-js passing the session
+  // to realtime on its own, so the eval must take that same path or it can mask a broken one.
+  assert(s.session, `signIn(${tag}): no session`);
   return { client, uid: data.user.id };
 }
 async function insertProfile(u, fields) {
@@ -68,7 +70,7 @@ async function openConversation(client, me, them) {
 }
 
 try {
-  await check("1 signup: two confirmed users (international + domestic) own their profiles via anon key", async () => {
+  await check("1 signup: three confirmed users; A (international) and B (domestic) own their profiles via anon key", async () => {
     ctx.A = await user("a");
     ctx.B = await user("b");
     ctx.C = await user("c");
@@ -177,6 +179,28 @@ try {
       const text = await res.text();
       assert(res.status === 400, `status ${res.status}: ${text.slice(0, 200)}`);
       return `400: ${text.slice(0, 120)}`;
+    });
+    await check(`8c deploy: POST /api/signup creates a user who can sign in (service key is set)`, async () => {
+      const email = `eval-deploy-${run}@example.com`;
+      const res = await fetch(`${baseUrl}/api/signup`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const text = await res.text();
+      assert(res.ok, `status ${res.status}: ${text.slice(0, 200)}`);
+      const { data, error } = await createClient(URL_, ANON, opts).auth.signInWithPassword({ email, password });
+      if (data?.user) created.push(data.user.id);
+      assert(!error, `signup returned ${res.status} but sign-in failed: ${error?.message}`);
+      return `${res.status}, signed in as ${data.user.id}`;
+    });
+    await check(`8d deploy: client bundle has this Supabase URL inlined (env was set at build time)`, async () => {
+      // NEXT_PUBLIC_* are baked in at build: env added after the last deploy means every page fails in the browser.
+      const host = new URL(URL_).host;
+      const html = await (await fetch(`${baseUrl}/login`)).text();
+      const chunks = [...new Set(html.match(/\/_next\/static\/[\w\-./~]+?\.js/g) ?? [])];
+      for (const c of chunks) if ((await (await fetch(baseUrl + c)).text()).includes(host)) return `${host} found in ${c}`;
+      throw new Error(`${host} not in any of ${chunks.length} chunks; set the env on Vercel and redeploy`);
     });
   } else {
     console.log("SKIP 8 deploy checks — pass a baseUrl to run them");
