@@ -104,7 +104,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section id="how" aria-labelledby="how-title" className="mx-auto w-full max-w-6xl scroll-mt-8 px-4 py-20 md:px-6 md:py-28">
+      <section id="how" aria-labelledby="how-title" className="reveal mx-auto w-full max-w-6xl scroll-mt-8 px-4 py-20 md:px-6 md:py-28">
         <div className="text-center">
           <h2 id="how-title" className="display text-5xl md:text-6xl">Three steps to a real hangout</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted">No swiping, no pressure. Just someone on campus who gets it.</p>
@@ -127,10 +127,12 @@ export default function Home() {
         </ol>
       </section>
 
-      <LifeScenes />
+      <div className="reveal">
+        <LifeScenes />
+      </div>
 
       <section className="px-4 md:px-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 rounded-[2.5rem] bg-lime px-6 py-12 text-ink md:flex-row md:items-center md:justify-between md:px-12 md:py-16">
+        <div className="reveal mx-auto flex max-w-6xl flex-col items-start gap-6 rounded-[2.5rem] bg-lime px-6 py-12 text-ink md:flex-row md:items-center md:justify-between md:px-12 md:py-16">
           <p className="display max-w-2xl text-4xl md:text-6xl">Your campus buddy is one tap away.</p>
           <Link href={ctaHref} className={`shrink-0 rounded-xl bg-ink px-5 py-3 font-medium text-white ${lift} ${focus}`}>
             Find my buddy →
@@ -138,7 +140,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="mt-10">
+      <div className="reveal mt-10">
         <LiveWaves />
       </div>
 
