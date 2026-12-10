@@ -6,11 +6,8 @@ type Props = { match: Match; topScore: number; pending: boolean; onSayHi: () => 
 
 const AVATAR_BG = ["bg-peach", "bg-sky", "bg-lime"];
 
-function avatarBg(name: string) {
-  let h = 0;
-  for (const c of name) h = (h + c.charCodeAt(0)) % AVATAR_BG.length;
-  return AVATAR_BG[h];
-}
+// Same first-letter rule as the chat screens, so a buddy keeps one color everywhere.
+const avatarBg = (name: string) => AVATAR_BG[name.charCodeAt(0) % AVATAR_BG.length];
 
 export default function BuddyCard({ match, topScore, pending, onSayHi }: Props) {
   const { profile: p, score, reasons } = match;
