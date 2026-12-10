@@ -74,7 +74,7 @@ declare
     'Hey! So glad you reached out 😊 I''m usually free after 4 — coffee at the student center?',
     'Hi! Honestly I was hoping someone would message. Want to walk to the library together sometime?',
     'Hello! Low-key hangouts are my favourite. There''s a board game night Thursday — want to come?',
-    'Hey there! I''m still learning my way around campus too. Lunch this week?'
+    'Hey there! Lunch this week? I know a quiet spot with great noodles 🍜'
   ];
 begin
   select case when c.a = new.sender then c.b else c.a end into other
