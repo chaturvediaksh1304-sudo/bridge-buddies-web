@@ -3,12 +3,33 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import HeroArt from "@/components/HeroArt";
 
 const steps = [
   { title: "Pick your comfort bubbles", body: "Introvert, homesick, new to campus — plus your interests, languages and pace." },
   { title: "See why you match", body: "Buddies are ranked with the reasons spelled out, not a mystery score." },
   { title: "Say hi, meet in person", body: "Start with a chat, then grab a coffee or a walk when it feels right." },
 ];
+
+const stepChips = ["Pick your bubbles", "See why you match", "Say hi, meet up"];
+
+const features = [
+  { title: "Comfort bubbles", body: "Tell us how you like to meet — quiet, homesick, new in town — and we match the vibe.", tint: "bg-sky" },
+  { title: "Why you match, spelled out", body: "Shared interests and languages shown up front, never a mystery score.", tint: "bg-lime" },
+  { title: "Realtime chat", body: "Say hi and plan a meetup — messages land instantly.", tint: "bg-peach" },
+];
+
+const focus = "focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2";
+const lift = "transition motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none";
+
+function Mark() {
+  return (
+    <span aria-hidden="true" className="relative inline-block h-7 w-9">
+      <span className="absolute left-0 top-0.5 h-6 w-6 rounded-lg bg-sky" />
+      <span className="absolute right-0 top-0.5 h-6 w-6 rounded-lg bg-peach mix-blend-multiply" />
+    </span>
+  );
+}
 
 export default function Home() {
   const [signedIn, setSignedIn] = useState(false);
@@ -20,49 +41,101 @@ export default function Home() {
       .catch(() => {}); // no DB/env yet: stay on the signed-out CTA
   }, []);
 
+  const ctaHref = signedIn ? "/buddies" : "/login";
+
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-12 md:max-w-2xl">
-      <p className="text-sm font-medium uppercase tracking-widest text-olive-dark">Bridge Buddies</p>
-      <h1 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">
-        Meet someone you&rsquo;re actually comfortable with.
-      </h1>
-      <p className="mt-5 text-lg text-ink/80">
-        A low-pressure way for international and domestic students to find a campus buddy — matched on
-        interests, languages and comfort level, then meet in person.
-      </p>
+    <main className="flex w-full flex-1 flex-col bg-white">
+      <section className="grain bg-forest pb-28 text-white md:min-h-[80vh] md:pb-36">
+        <div className="px-4 pt-4 md:px-6 md:pt-6">
+          <nav
+            aria-label="Main"
+            className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-line bg-white px-3 py-2.5 text-ink shadow-sm md:px-4"
+          >
+            <Link href="/" className={`flex items-center gap-2 rounded-xl px-1 font-display text-lg font-semibold tracking-tight ${focus}`}>
+              <Mark />
+              bridge buddies
+            </Link>
+            <div className="flex items-center gap-1 md:gap-3">
+              <Link href="/login" className={`rounded-xl px-3 py-2 text-sm font-medium hover:bg-paper ${focus}`}>
+                Log in
+              </Link>
+              <Link href={ctaHref} className={`rounded-xl bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-ink/85 ${focus}`}>
+                Find my buddy
+              </Link>
+            </div>
+          </nav>
+        </div>
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link
-          href={signedIn ? "/buddies" : "/login"}
-          className="rounded-full bg-olive px-7 py-3 font-medium text-white shadow-sm transition-colors hover:bg-olive-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark focus-visible:ring-offset-2"
-        >
-          Find my buddy
-        </Link>
-        <a
-          href="#how"
-          className="rounded-full bg-card px-7 py-3 font-medium backdrop-blur transition-colors hover:bg-card-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-olive-dark"
-        >
-          How it works
-        </a>
-      </div>
+        <div className="mx-auto max-w-6xl px-4 md:px-6">
+          <div className="mt-6 md:mt-4">
+            <HeroArt />
+          </div>
+          <div className="mt-8 grid items-end gap-8 md:mt-10 md:grid-cols-[1.5fr_1fr] md:gap-12">
+            <h1 className="display text-[clamp(3rem,9vw,5.5rem)]">Meet someone you&rsquo;re actually comfortable with.</h1>
+            <div>
+              <p className="text-lg text-white/80">
+                A low-pressure way for international and domestic students to find a campus buddy — matched on
+                interests, languages and comfort level, then meet in person.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href={ctaHref} className={`rounded-xl bg-white px-5 py-3 font-medium text-ink ${lift} ${focus}`}>
+                  Find my buddy →
+                </Link>
+                <a href="#how" className={`rounded-xl bg-lime px-5 py-3 font-medium text-ink ${lift} ${focus}`}>
+                  How it works →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section id="how" aria-labelledby="how-title" className="mt-14 scroll-mt-8">
-        <h2 id="how-title" className="font-serif text-3xl">How it works</h2>
-        <ol className="mt-5 grid gap-3 md:grid-cols-3">
+      <section aria-label="Highlights" className="relative z-10 mx-4 -mt-16 rounded-[3rem] bg-paper p-4 md:mx-10 md:p-8">
+        <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+          {features.map((f) => (
+            <li key={f.title} className={`rounded-2xl border border-line bg-white p-6 shadow-sm ${lift}`}>
+              <span aria-hidden="true" className={`block h-10 w-10 rounded-xl ${f.tint}`} />
+              <h2 className="display mt-5 text-2xl">{f.title}</h2>
+              <p className="mt-2 text-muted">{f.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="how" aria-labelledby="how-title" className="mx-auto w-full max-w-6xl scroll-mt-8 px-4 py-20 md:px-6 md:py-28">
+        <div className="text-center">
+          <h2 id="how-title" className="display text-5xl md:text-6xl">Three steps to a real hangout</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-muted">No swiping, no pressure. Just someone on campus who gets it.</p>
+        </div>
+        <div aria-hidden="true" className="mt-8 flex flex-wrap justify-center gap-2">
+          {stepChips.map((chip, i) => (
+            <span key={chip} className={`rounded-xl px-3 py-1.5 text-sm ${i === 0 ? "bg-sky text-ink" : "bg-paper"}`}>
+              {i + 1} {chip}
+            </span>
+          ))}
+        </div>
+        <ol className="mt-10 grid gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title} className="rounded-3xl bg-card p-5 backdrop-blur">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-olive text-sm font-semibold text-white">
-                {i + 1}
-              </span>
-              <h3 className="mt-3 font-serif text-xl">{s.title}</h3>
-              <p className="mt-1 text-sm text-ink/75">{s.body}</p>
+            <li key={s.title} className={`rounded-2xl border border-line bg-white p-6 shadow-sm ${lift}`}>
+              <span className="display flex h-12 w-12 items-center justify-center rounded-2xl bg-paper text-2xl">{i + 1}</span>
+              <h3 className="display mt-5 text-2xl">{s.title}</h3>
+              <p className="mt-2 text-muted">{s.body}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <footer className="mt-auto pt-14 text-center text-xs text-ink/60">
-        Built on Supabase Auth · Postgres · Realtime
+      <section className="px-4 md:px-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 rounded-[2.5rem] bg-lime px-6 py-12 text-ink md:flex-row md:items-center md:justify-between md:px-12 md:py-16">
+          <p className="display max-w-2xl text-4xl md:text-6xl">Your campus buddy is one tap away.</p>
+          <Link href={ctaHref} className={`shrink-0 rounded-xl bg-ink px-5 py-3 font-medium text-white ${lift} ${focus}`}>
+            Find my buddy →
+          </Link>
+        </div>
+      </section>
+
+      <footer className="mt-auto px-4 py-10 text-center text-xs text-muted">
+        Built on Supabase Auth · Postgres · Realtime — Supabase Builder Day NYC 2026
       </footer>
     </main>
   );
