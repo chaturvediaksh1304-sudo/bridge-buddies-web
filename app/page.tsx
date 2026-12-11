@@ -73,10 +73,10 @@ export default function Home() {
           </nav>
         </div>
 
+        <div className="mt-6 w-full md:mt-4">
+          <HeroArt />
+        </div>
         <div className="mx-auto max-w-6xl px-4 md:px-6">
-          <div className="mt-6 md:mt-4">
-            <HeroArt />
-          </div>
           <div className="mt-8 grid items-end gap-8 md:mt-10 md:grid-cols-[1.5fr_1fr] md:gap-12">
             <h1 className="display text-[clamp(3rem,9vw,5.5rem)]">Meet someone you&rsquo;re actually comfortable with.</h1>
             <div>
