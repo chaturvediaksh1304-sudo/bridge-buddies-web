@@ -131,3 +131,9 @@ create trigger record_wave after insert on public.conversations for each row exe
 do $$ begin
   alter publication supabase_realtime add table public.waves;
 exception when duplicate_object then null; end $$;
+
+-- Column privileges: clients may only write the editable profile fields. id, is_demo and
+-- created_at are server-owned (stops PK rotation and self-promotion to a demo buddy).
+revoke insert, update on public.profiles from anon, authenticated;
+grant insert (user_id, name, home, is_international, languages, interests, bubbles, pace, bio) on public.profiles to authenticated;
+grant update (name, home, is_international, languages, interests, bubbles, pace, bio) on public.profiles to authenticated;
