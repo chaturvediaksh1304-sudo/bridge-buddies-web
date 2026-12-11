@@ -6,6 +6,9 @@ import { supabase } from "@/lib/supabase";
 import HeroArt from "@/components/HeroArt";
 import LifeScenes from "@/components/LifeScenes";
 import LiveWaves from "@/components/LiveWaves";
+import ClickSpark from "@/components/reactbits/ClickSpark";
+import Magnet from "@/components/reactbits/Magnet";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 
 const steps = [
   { title: "Pick your comfort bubbles", body: "Introvert, homesick, new to campus — plus your interests, languages and pace." },
@@ -46,6 +49,7 @@ export default function Home() {
   const ctaHref = signedIn ? "/buddies" : "/login";
 
   return (
+    <ClickSpark sparkColor={["#D4E21B", "#8EDBF5", "#FFB38A"]} sparkCount={10} sparkRadius={28} className="flex flex-1 flex-col">
     <main className="flex w-full flex-1 flex-col bg-white">
       <section className="grain bg-forest pb-28 text-white md:min-h-[80vh] md:pb-36">
         <div className="px-4 pt-4 md:px-6 md:pt-6">
@@ -80,12 +84,16 @@ export default function Home() {
                 interests, languages and comfort level, then meet in person.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={ctaHref} className={`rounded-xl bg-white px-5 py-3 font-medium text-ink ${lift} ${focus}`}>
-                  Find my buddy →
-                </Link>
-                <a href="#how" className={`rounded-xl bg-lime px-5 py-3 font-medium text-ink ${lift} ${focus}`}>
-                  How it works →
-                </a>
+                <Magnet padding={60} magnetStrength={4}>
+                  <Link href={ctaHref} className={`inline-block rounded-xl bg-white px-5 py-3 font-medium text-ink ${lift} ${focus}`}>
+                    Find my buddy →
+                  </Link>
+                </Magnet>
+                <Magnet padding={60} magnetStrength={4}>
+                  <a href="#how" className={`inline-block rounded-xl bg-lime px-5 py-3 font-medium text-ink ${lift} ${focus}`}>
+                    How it works →
+                  </a>
+                </Magnet>
               </div>
             </div>
           </div>
@@ -95,10 +103,12 @@ export default function Home() {
       <section aria-label="Highlights" className="relative z-10 mx-4 -mt-16 rounded-[3rem] bg-paper p-4 md:mx-10 md:p-8">
         <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
           {features.map((f) => (
-            <li key={f.title} className={`rounded-2xl border border-line bg-white p-6 shadow-sm ${lift}`}>
-              <span aria-hidden="true" className={`block h-10 w-10 rounded-xl ${f.tint}`} />
-              <h2 className="display mt-5 text-2xl">{f.title}</h2>
-              <p className="mt-2 text-muted">{f.body}</p>
+            <li key={f.title} className={lift}>
+              <SpotlightCard theme="light" spotlightColor="rgba(142, 219, 245, 0.55)" className="h-full rounded-2xl border border-line p-6 shadow-sm">
+                <span aria-hidden="true" className={`block h-10 w-10 rounded-xl ${f.tint}`} />
+                <h2 className="display mt-5 text-2xl">{f.title}</h2>
+                <p className="mt-2 text-muted">{f.body}</p>
+              </SpotlightCard>
             </li>
           ))}
         </ul>
@@ -148,5 +158,6 @@ export default function Home() {
         Built on Supabase Auth · Postgres · Realtime — Supabase Builder Day NYC 2026
       </footer>
     </main>
+    </ClickSpark>
   );
 }
