@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import HeroArt from "@/components/HeroArt";
 import LifeScenes from "@/components/LifeScenes";
 import LiveWaves from "@/components/LiveWaves";
+import ConnectBento from "@/components/ConnectBento";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import Magnet from "@/components/reactbits/Magnet";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
@@ -139,6 +140,10 @@ export default function Home() {
 
       <div className="reveal">
         <LifeScenes />
+      </div>
+
+      <div className="reveal">
+        <ConnectBento />
       </div>
 
       <section className="px-4 md:px-10">
